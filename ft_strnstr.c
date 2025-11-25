@@ -1,20 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isalnum.c                                       :+:      :+:    :+:   */
+/*   ft_strnstr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ycakmakc <ycakmakc@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/27 10:12:44 by ycakmakc          #+#    #+#             */
-/*   Updated: 2025/06/27 14:38:13 by ycakmakc         ###   ########.fr       */
+/*   Created: 2025/06/25 01:11:53 by ycakmakc          #+#    #+#             */
+/*   Updated: 2025/11/25 12:18:56 by ycakmakc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isalnum(int c)
-{	
-	if ((c >= 'A' && c <= 'Z')
-		|| (c >= 'a' && c <= 'z')
-		|| (c >= '0' && c <= '9'))
-		return (1);
-	return (0);
+char	*ft_strnstr(const char *big, const char *little, int len)
+{
+	int	i;
+	int	j;
+
+	if (*little == '\0')
+		return ((char *)big);
+	i = 0;
+	while (big[i] && i < len)
+	{
+		j = 0;
+		while (big[i + j] && little[j]
+			&& i + j < len && big[i + j] == little[j])
+		{
+			j++;
+		}
+		if (!little[j])
+			return ((char *)&big[i]);
+		i++;
+	}
+	return (((void *)0));
 }
