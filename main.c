@@ -6,7 +6,7 @@
 /*   By: ycakmakc <ycakmakc@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 17:04:13 by ycakmakc          #+#    #+#             */
-/*   Updated: 2025/11/25 18:35:25 by ycakmakc         ###   ########.fr       */
+/*   Updated: 2025/12/01 15:18:57 by ycakmakc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	print_error_and_exit(void)
 		"  ./fractol MANDELBROT\n"
 		"  ./fractol JULIA <real> <imaginary>\n"
 		"  Example: ./fractol JULIA -0.8 0.156\n";
-	write(2, msg, 115);
+	write(2, msg, 131);
 	exit(1);
 }
 

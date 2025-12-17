@@ -6,7 +6,7 @@
 /*   By: ycakmakc <ycakmakc@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 17:36:25 by ycakmakc          #+#    #+#             */
-/*   Updated: 2025/11/25 18:35:25 by ycakmakc         ###   ########.fr       */
+/*   Updated: 2025/12/01 19:51:13 by ycakmakc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	calculate_mandelbrot(t_fractol *fract, int x, int y)
 	return (i);
 }
 
-int	calculate_julia(t_fractol *fract, int x, int y)
+int	calculate_julia(t_fractol *fract, int x, int y) // 0, 0
 {
 	int		i;
 	double	z_real;

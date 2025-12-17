@@ -6,7 +6,7 @@
 /*   By: ycakmakc <ycakmakc@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 17:37:37 by ycakmakc          #+#    #+#             */
-/*   Updated: 2025/11/25 18:35:25 by ycakmakc         ###   ########.fr       */
+/*   Updated: 2025/12/01 15:32:39 by ycakmakc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	calculate_color(int iteration)
 	int		b;
 
 	if (iteration == MAX_ITERATION)
-		return (0xfffffff);
+		return (0x000000);
 	t = (double)iteration;
 	r = (int)(9.0 * (255.0 + cos(0.9 * t + 0)));
 	g = (int)(9.0 * (42.0 + cos(0.9 * t + 2.094)));
@@ -107,5 +107,6 @@ void	fractol(t_fract_julia *fract_julia)
 	render_fractal(fract);
 	mlx_key_hook(fract->win_ptr, key_handler, fract);
 	mlx_mouse_hook(fract->win_ptr, mouse_handler, fract);
+	mlx_hook(fract->win_ptr, 17, 0, close_handler, fract);
 	mlx_loop(fract->src_ptr);
 }

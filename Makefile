@@ -6,22 +6,30 @@ OBJ = $(SRC:.c=.o)
 
 MLX_DIR = minilibx-linux
 
+MLX_LIB = $(MLX_DIR)/libmlx.a
+
 LIBS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -O3
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
+$(MLX_LIB):
+	@echo "MiniLibX derleniyor..."
+	@make -C $(MLX_DIR)
+
+$(NAME): $(MLX_LIB) $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) $(LIBS) -o $(NAME)
 
-%.o: %.c fractol.h minilibx-linux/mlx.h
+%.o: %.c fract_ol.h
 	$(CC) $(CFLAGS) -I$(MLX_DIR) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)
+	# clean yaparken minilibx klasörünü de temizlemek istersen:
+	@make clean -C $(MLX_DIR)
 
 fclean: clean
 	rm -f $(NAME)

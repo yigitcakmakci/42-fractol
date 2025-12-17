@@ -5,14 +5,15 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ycakmakc <ycakmakc@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/25 17:55:11 by ycakmakc          #+#    #+#             */
-/*   Updated: 2025/11/25 18:35:31 by ycakmakc         ###   ########.fr       */
+/*   Created: 2025/11/25 19:33:03 by ycakmakc          #+#    #+#             */
+/*   Updated: 2025/12/01 15:28:24 by ycakmakc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef fractol_H
-# define fractol_H
-# define MAX_ITERATION 30
+#ifndef FRACTOL_H
+# define FRACTOL_H
+
+# define MAX_ITERATION 50
 # define WIDTH 800
 # define HEIGHT 600
 
@@ -69,5 +70,6 @@ int					key_handler(int keycode, t_fractol *fract);
 int					mouse_handler(int keycode, int x, int y, t_fractol *fract);
 char				*ft_strncmp(const char *big, const char *little, int len);
 double				ft_atof(const char *str);
+int					close_handler(t_fractol *fract);
 
 #endif
